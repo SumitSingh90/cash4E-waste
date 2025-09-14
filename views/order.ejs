@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Review Item - Cash4E-Waste</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2ecc71;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        td:first-child {
+            font-weight: bold;
+            width: 40%;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-confirm {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .btn-cancel {
+            background: #f39c12;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>Review Your Item</h2>
+
+        <% if (item && item.image) { %>
+        <img src="/<%= item.image %>" alt="Item Image">
+        <% } %>
+        <table>
+            <tr>
+                <td>Item Type</td>
+                <td><%= item.item_type %></td>
+            </tr>
+            <tr>
+                <td>Brand</td>
+                <td><%= item.brand %></td>
+            </tr>
+            <tr>
+                <td>Model</td>
+                <td><%= item.model %></td>
+            </tr>
+            <tr>
+                <td>Age</td>
+                <td><%= item.age %> years</td>
+            </tr>
+            <tr>
+                <td>Condition</td>
+                <td><%= item.condition %></td>
+            </tr>
+            <tr>
+                <td>Original Price</td>
+                <td> ₹<%= item.original_price %></td>
+            </tr>
+            <tr>
+                <td>Address</td>
+                <td><%= item.address %></td>
+            </tr>
+            <tr>
+                <td>Resale Value</td>
+                <td><strong> ₹<%= item.resale %></strong></td>
+            </tr>
+            <tr>
+                <td>Scrap Value</td>
+                <td><strong> ₹<%= item.scrap %></strong></td>
+            </tr>
+        </table>
+
+        <div class="btn-container">
+            <form action="/order-add" method="POST">
+                <input type="hidden" name="item_type" value="<%= item.item_type %>">
+                <input type="hidden" name="brand" value="<%= item.brand %>">
+                <input type="hidden" name="model" value="<%= item.model %>">
+                <input type="hidden" name="age" value="<%= item.age %>">
+                <input type="hidden" name="condition" value="<%= item.condition %>">
+                <input type="hidden" name="original_price" value="<%= item.original_price %>">
+                <input type="hidden" name="address" value="<%= item.address %>">
+                <input type="hidden" name="image" value="<%= item.image %>">
+                <input type="hidden" name="resale" value="<%= item.resale %>">
+                <input type="hidden" name="scrap" value="<%= item.scrap %>">
+                <button type="submit" class="btn btn-confirm">Sell Now</button>
+            </form>
+
+            <a href="/" class="btn btn-cancel">Cancel</a>
+        </div>
+    </div>
+
+</body>
+
+</html>
